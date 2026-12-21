@@ -380,5 +380,22 @@ describe('@feathersjs/adapter-commons', () => {
         }
       ])
     })
+
+    it('embedded sort with a missing or null parent', () => {
+      const sort = sorter({
+        'item.category': 1
+      })
+      const items = [
+        { _id: 1, item: { category: 'cookies' } },
+        { _id: 2 },
+        { _id: 3, item: null },
+        { _id: 4, item: { category: 'cake' } }
+      ]
+
+      assert.deepStrictEqual(
+        items.sort(sort).map(({ _id }) => _id),
+        [2, 3, 4, 1]
+      )
+    })
   })
 })
